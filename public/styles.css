@@ -1,0 +1,478 @@
+:root {
+  --bg: #f4f6fa;
+  --panel: #ffffff;
+  --ink: #101828;
+  --muted: #667085;
+  --line: #e3e8f0;
+  --accent: #2f6fed;
+  --accent-soft: #eaf1ff;
+  --success: #0f8a5f;
+  --danger: #c23b33;
+  --danger-soft: #fdeceb;
+  --process: #6f4bf2;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 26px clamp(16px, 4vw, 44px) 36px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 19px;
+}
+
+h2 {
+  font-size: 15px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.control select {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: #fff;
+}
+
+.impl-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+
+.impl-badge.legacy {
+  background: #fff4e5;
+  color: #a8620a;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-areas:
+    "states current"
+    "states history"
+    "log log";
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.states-panel {
+  grid-area: states;
+}
+
+.current-panel {
+  grid-area: current;
+}
+
+.history-panel {
+  grid-area: history;
+}
+
+.log-panel {
+  grid-area: log;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.states {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.state {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfcfe;
+}
+
+.state-code {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.state-name {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+  font-size: 13.5px;
+}
+
+.state-message {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.state-transitions {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.state.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.state.active .state-code {
+  background: var(--accent);
+  color: #fff;
+}
+
+.state.active .state-message {
+  color: #3d5a94;
+}
+
+.state-pill {
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.current-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid #c9dbfb;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #f3f8ff, #eaf1ff);
+}
+
+.current-id {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+
+.current-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+
+.current-message {
+  margin: 4px 0 0;
+  color: #3d5a94;
+  font-size: 13.5px;
+}
+
+.section-title {
+  margin: 18px 0 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.transitions {
+  display: grid;
+  gap: 9px;
+}
+
+.transition {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fbfcfe;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.transition:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.transition:active {
+  transform: translateY(1px);
+}
+
+.transition:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.transition-message {
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.transition-target {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.transition-meta {
+  grid-column: 1 / -1;
+  color: #98a2b3;
+  font-size: 11.5px;
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+
+.ghost {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.history {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fbfcfe;
+  font-size: 13px;
+}
+
+.history-index {
+  color: #aab2c2;
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+
+.history-message {
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  color: var(--process);
+}
+
+.history-route {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.history-time {
+  color: #aab2c2;
+  font-size: 12px;
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.log,
+.schema {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 240px;
+  overflow: auto;
+  border-radius: 11px;
+  background: #0f172a;
+  color: #d7e0f4;
+  font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.log:empty::before {
+  content: "Запросов ещё не было";
+  color: #7d8aa8;
+}
+
+.log .ok {
+  color: #8ee0b8;
+}
+
+.log .fail {
+  color: #ff9b93;
+}
+
+.log .dim {
+  color: #7d8aa8;
+}
+
+.schema {
+  margin-top: 10px;
+  background: #111a2e;
+}
+
+.error-bar {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid #f3c4c0;
+  border-radius: 12px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.footer-note {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "states"
+      "current"
+      "history"
+      "log";
+  }
+
+  .controls {
+    width: 100%;
+  }
+}
